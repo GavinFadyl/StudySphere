@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Meetup | StudySphere</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="create-meetup-page">
+
+    <div class="create-meetup-container">
+
+        <a th:href="@{/meetups}" class="back-link">
+            ← Back to Meetups
+        </a>
+
+        <header class="create-meetup-heading">
+            <p class="eyebrow">BRING STUDENTS TOGETHER</p>
+            <h1>Create a <span>Meetup.</span></h1>
+            <p>
+                Organise a study session, academic discussion or
+                networking event and invite other students to join.
+            </p>
+        </header>
+
+        <form th:action="@{/meetups/create}"
+              th:object="${meetup}"
+              method="post"
+              class="create-meetup-form">
+
+            <div class="meetup-form-section">
+
+                <h2>Meetup Information</h2>
+                <p>Start with the basic details of your meetup.</p>
+
+                <div class="meetup-form-group">
+                    <label for="title">Meetup Title *</label>
+                    <input type="text"
+                           id="title"
+                           th:field="*{title}"
+                           placeholder="e.g. Programming Study Circle"
+                           maxlength="150"
+                           required>
+                    <small class="field-error"
+                           th:errors="*{title}"></small>
+                </div>
+
+                <div class="meetup-form-group">
+                    <label for="description">Description *</label>
+                    <textarea id="description"
+                              th:field="*{description}"
+                              rows="5"
+                              maxlength="2000"
+                              placeholder="Describe your meetup, its purpose and what participants can expect..."
+                              required></textarea>
+                    <small class="field-error"
+                           th:errors="*{description}"></small>
+                </div>
+
+                <div class="meetup-form-row">
+
+                    <div class="meetup-form-group">
+                        <label for="category">Category *</label>
+                        <select id="category"
+                                th:field="*{category}"
+                                required>
+                            <option value="">Select Category</option>
+                            <option value="Study Session">Study Session</option>
+                            <option value="Project Meetup">Project Meetup</option>
+                            <option value="Networking">Networking</option>
+                            <option value="Academic Workshop">Academic Workshop</option>
+                            <option value="Discussion">Discussion</option>
+                        </select>
+                        <small class="field-error"
+                               th:errors="*{category}"></small>
+                    </div>
+
+                    <div class="meetup-form-group">
+                        <label for="university">University *</label>
+                        <input type="text"
+                               id="university"
+                               th:field="*{university}"
+                               placeholder="e.g. Sunway University"
+                               required>
+                        <small class="field-error"
+                               th:errors="*{university}"></small>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="meetup-form-section">
+
+                <h2>Date and Time</h2>
+                <p>Let participants know when the meetup will take place.</p>
+
+                <div class="meetup-form-row">
+
+                    <div class="meetup-form-group">
+                        <label for="date">Date *</label>
+                        <input type="date"
+                               id="date"
+                               th:field="*{date}"
+                               required>
+                        <small class="field-error"
+                               th:errors="*{date}"></small>
+                    </div>
+
+                    <div class="meetup-form-group">
+                        <label for="time">Time *</label>
+                        <input type="time"
+                               id="time"
+                               th:field="*{time}"
+                               required>
+                        <small class="field-error"
+                               th:errors="*{time}"></small>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="meetup-form-section">
+
+                <h2>Meetup Format</h2>
+                <p>Choose how participants will attend your meetup.</p>
+
+                <div class="meetup-format-options">
+
+                    <label class="meetup-format-option">
+                        <input type="radio"
+                               name="format"
+                               value="Online"
+                               th:field="*{format}"
+                               required>
+
+                        <span class="format-option-content">
+                            <span class="format-icon">💻</span>
+                            <strong>Online</strong>
+                            <small>Meet virtually using Google Meet.</small>
+                        </span>
+                    </label>
+
+                    <label class="meetup-format-option">
+                        <input type="radio"
+                               name="format"
+                               value="Offline"
+                               th:field="*{format}"
+                               required>
+
+                        <span class="format-option-content">
+                            <span class="format-icon">📍</span>
+                            <strong>Offline</strong>
+                            <small>Meet in person at a physical location.</small>
+                        </span>
+                    </label>
+
+                </div>
+
+                <small class="field-error"
+                       th:errors="*{format}"></small>
+
+                <!-- ONLINE DETAILS -->
+                <div id="onlineDetails"
+                     class="meetup-conditional-section"
+                     style="display: none;">
+
+                    <div class="conditional-heading">
+                        <h3>Google Meet Details</h3>
+                        <p>Provide the Google Meet link participants will use.</p>
+                    </div>
+
+                    <div class="meetup-form-group">
+                        <label for="googleMeetLink">Google Meet Link *</label>
+                        <input type="url"
+                               id="googleMeetLink"
+                               th:field="*{googleMeetLink}"
+                               placeholder="https://meet.google.com/xxx-xxxx-xxx">
+                        <small class="field-hint">
+                            Create your meeting in Google Meet and paste its link here.
+                        </small>
+                    </div>
+
+                </div>
+
+                <!-- OFFLINE DETAILS -->
+                <div id="offlineDetails"
+                     class="meetup-conditional-section"
+                     style="display: none;">
+
+                    <div class="conditional-heading">
+                        <h3>Physical Location</h3>
+                        <p>Tell participants where they should meet.</p>
+                    </div>
+
+                    <div class="meetup-form-group">
+                        <label for="location">Venue / Location *</label>
+                        <input type="text"
+                               id="location"
+                               th:field="*{location}"
+                               placeholder="e.g. Sunway University, Library Level 2">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="meetup-form-section">
+
+                <h2>Participant Capacity</h2>
+                <p>Set an optional maximum number of participants.</p>
+
+                <div class="meetup-form-group">
+                    <label for="capacity">Maximum Participants</label>
+                    <input type="number"
+                           id="capacity"
+                           th:field="*{capacity}"
+                           min="2"
+                           max="500"
+                           placeholder="e.g. 20">
+                </div>
+
+            </div>
+
+            <div class="meetup-form-error"
+                 th:if="${meetupError}"
+                 th:text="${meetupError}">
+            </div>
+
+            <div class="create-meetup-actions">
+                <a th:href="@{/meetups}" class="cancel-meetup-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="publish-meetup-btn">
+                    Publish Meetup →
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 StudySphere. Connecting students, creating opportunities.</p>
+</footer>
+
+<script>
+    const onlineRadio = document.querySelector(
+        'input[name="format"][value="Online"]'
+    );
+
+    const offlineRadio = document.querySelector(
+        'input[name="format"][value="Offline"]'
+    );
+
+    const onlineDetails = document.getElementById("onlineDetails");
+    const offlineDetails = document.getElementById("offlineDetails");
+
+    const googleMeetLink = document.getElementById("googleMeetLink");
+    const locationInput = document.getElementById("location");
+
+    function updateMeetupFormat() {
+
+        const isOnline = onlineRadio.checked;
+        const isOffline = offlineRadio.checked;
+
+        onlineDetails.style.display = isOnline ? "block" : "none";
+        offlineDetails.style.display = isOffline ? "block" : "none";
+
+        googleMeetLink.required = isOnline;
+        locationInput.required = isOffline;
+
+        if (!isOnline) {
+            googleMeetLink.value = "";
+        }
+
+        if (!isOffline) {
+            locationInput.value = "";
+        }
+    }
+
+    onlineRadio.addEventListener("change", updateMeetupFormat);
+    offlineRadio.addEventListener("change", updateMeetupFormat);
+
+    updateMeetupFormat();
+
+    const dateInput = document.getElementById("date");
+
+    const today = new Date();
+    const localToday = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
+
+    dateInput.min = localToday;
+</script>
+
+</body>
+</html>

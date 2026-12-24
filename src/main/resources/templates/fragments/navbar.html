@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<nav class="navbar" th:fragment="navbar">
+
+    <!-- LOGO -->
+    <a class="navbar-brand logo" th:href="@{/}">
+        Study<span>Sphere</span>
+    </a>
+
+    <!-- NAVIGATION LINKS -->
+    <div class="navbar-links">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/discover}">Discover</a>
+        <a th:href="@{/groups}">Groups</a>
+        <a th:href="@{/projects}">Projects</a>
+        <a th:href="@{/meetups}">Meetups</a>
+    </div>
+
+    <!-- LOGGED OUT -->
+    <div class="navbar-actions" th:if="${!loggedIn}">
+
+        <a th:href="@{/login}" class="btn btn-outline">
+            Log In
+        </a>
+
+        <a th:href="@{/register}" class="btn btn-primary">
+            Sign Up
+        </a>
+
+    </div>
+
+    <!-- LOGGED IN -->
+    <div class="navbar-actions" th:if="${loggedIn}">
+
+        <span class="navbar-welcome">
+            Welcome back!
+        </span>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="btn btn-outline logout-btn">
+                Log Out
+            </button>
+        </form>
+
+    </div>
+
+</nav>
+
+</body>
+</html>

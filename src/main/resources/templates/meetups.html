@@ -1,0 +1,706 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meetups | StudySphere</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="discover-page meetup-page">
+
+    <!-- PAGE HEADING -->
+    <section class="discover-heading meetup-heading">
+
+        <p class="eyebrow">CONNECT • COLLABORATE • GROW</p>
+
+        <div class="meetup-heading-row">
+
+            <div>
+                <h1>Discover Meetups.</h1>
+
+                <p>
+                    Meet fellow students, exchange ideas and take part
+                    in study sessions, workshops and academic discussions.
+                </p>
+            </div>
+
+            <a th:href="@{/meetups/create}"
+               class="btn btn-primary meetup-create-btn">
+                + Create Meetup
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- SUCCESS MESSAGE -->
+    <div class="meetup-success-message"
+         th:if="${successMessage}"
+         th:text="${successMessage}">
+    </div>
+
+
+    <!-- SEARCH AND FILTERS -->
+    <section class="discover-filters meetup-filters">
+
+        <div class="discover-search">
+
+            <label for="meetupSearch">Search Meetups</label>
+
+            <input type="text"
+                   id="meetupSearch"
+                   placeholder="Search by title, topic or university...">
+
+        </div>
+
+
+        <div class="discover-filter-grid">
+
+            <div>
+                <label for="categoryFilter">Category</label>
+
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="study session">Study Session</option>
+                    <option value="project meetup">Project Meetup</option>
+                    <option value="networking">Networking</option>
+                    <option value="academic workshop">Academic Workshop</option>
+                    <option value="discussion">Discussion</option>
+                </select>
+            </div>
+
+
+            <div>
+                <label for="formatFilter">Format</label>
+
+                <select id="formatFilter">
+                    <option value="all">All Formats</option>
+                    <option value="online">Online</option>
+                    <option value="offline">Offline</option>
+                </select>
+            </div>
+
+
+            <div>
+                <label for="universityFilter">University</label>
+
+                <select id="universityFilter">
+                    <option value="all">All Universities</option>
+                    <option value="sunway university">Sunway University</option>
+                    <option value="monash university malaysia">Monash University Malaysia</option>
+                    <option value="taylor's university">Taylor's University</option>
+                </select>
+            </div>
+
+        </div>
+
+
+        <div class="meetup-filter-actions">
+
+            <span id="meetupResultCount">0 meetups found</span>
+
+            <button type="button"
+                    id="clearMeetupFilters"
+                    class="meetup-clear-btn">
+                Clear Filters
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- MEETUP LIST -->
+    <section class="discover-results meetup-results">
+
+        <div class="meetup-results-heading">
+
+            <div>
+                <h2>Explore Meetups</h2>
+                <p>Find people who share your academic interests.</p>
+            </div>
+
+        </div>
+
+
+        <div class="meetup-grid" id="meetupGrid">
+
+
+            <!-- =====================================
+                 SAMPLE MEETUP 1
+            ====================================== -->
+
+            <article class="meetup-card sample-meetup"
+                     data-search="programming study circle coding java computer science technology sunway university"
+                     data-category="study session"
+                     data-format="online"
+                     data-university="sunway university">
+
+                <div class="meetup-card-top">
+
+                    <span class="meetup-category">Study Session</span>
+
+                    <span class="meetup-example-label">Example Meetup</span>
+
+                </div>
+
+
+                <div class="meetup-card-content">
+
+                    <div class="meetup-card-icon">💻</div>
+
+                    <h3>Programming Study Circle</h3>
+
+                    <p class="meetup-description">
+                        Join fellow computer science students to practise
+                        programming, solve coding problems and exchange
+                        technical knowledge.
+                    </p>
+
+
+                    <div class="meetup-details">
+
+                        <div class="meetup-detail">
+                            <span>📅</span>
+                            <span>16 January 2027</span>
+                        </div>
+
+                        <div class="meetup-detail">
+                            <span>🕒</span>
+                            <span>3:00 PM</span>
+                        </div>
+
+                        <div class="meetup-detail">
+                            <span>💻</span>
+                            <span>Online · Google Meet</span>
+                        </div>
+
+                        <div class="meetup-detail">
+                            <span>🎓</span>
+                            <span>Sunway University</span>
+                        </div>
+
+                    </div>
+
+                    <div class="meetup-capacity">
+                        <span>👥 Maximum participants</span>
+                        <strong>15</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="meetup-card-footer">
+
+                    <span class="meetup-organiser">
+                        StudySphere Example
+                    </span>
+
+                    <span class="meetup-format-label">Online</span>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- =====================================
+                 SAMPLE MEETUP 2
+            ====================================== -->
+
+            <article class="meetup-card sample-meetup"
+                     data-search="business ideas networking entrepreneurship marketing business management startup monash university malaysia"
+                     data-category="networking"
+                     data-format="offline"
+                     data-university="monash university malaysia">
+
+                <div class="meetup-card-top">
+
+                    <span class="meetup-category">Networking</span>
+
+                    <span class="meetup-example-label">Example Meetup</span>
+
+                </div>
+
+
+                <div class="meetup-card-content">
+
+                    <div class="meetup-card-icon">💡</div>
+
+                    <h3>Business Ideas & Networking</h3>
+
+                    <p class="meetup-description">
+                        Connect with aspiring entrepreneurs, share startup
+                        ideas and discuss business opportunities with
+                        students from different programmes.
+                    </p>
+
+
+                    <div class="meetup-details">
+
+                        <div class="meetup-detail">
+                            <span>📅</span>
+                            <span>20 January 2027</span>
+                        </div>
+
+                        <div class="meetup-detail">
+                            <span>🕒</span>
+                            <span>2:00 PM</span>
+                        </div>
+
+                        <div class="meetup-detail">
+                            <span>📍</span>
+                            <span>Campus Discussion Lounge</span>
+                        </div>
+
+                        <div class="meetup-detail">
+                            <span>🎓</span>
+                            <span>Monash University Malaysia</span>
+                        </div>
+
+                    </div>
+
+                    <div class="meetup-capacity">
+                        <span>👥 Maximum participants</span>
+                        <strong>20</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="meetup-card-footer">
+
+                    <span class="meetup-organiser">
+                        StudySphere Example
+                    </span>
+
+                    <span class="meetup-format-label">Offline</span>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- =====================================
+                 SAMPLE MEETUP 3
+            ====================================== -->
+
+            <article class="meetup-card sample-meetup"
+                     data-search="mathematics revision circle statistics science exam preparation taylors university"
+                     data-category="study session"
+                     data-format="offline"
+                     data-university="taylor's university">
+
+                <div class="meetup-card-top">
+
+                    <span class="meetup-category">Study Session</span>
+
+                    <span class="meetup-example-label">Example Meetup</span>
+
+                </div>
+
+
+                <div class="meetup-card-content">
+
+                    <div class="meetup-card-icon">📚</div>
+
+                    <h3>Mathematics Revision Circle</h3>
+
+                    <p class="meetup-description">
+                        Work through challenging mathematical problems,
+                        revise important concepts and prepare for upcoming
+                        examinations together.
+                    </p>
+
+
+                    <div class="meetup-details">
+
+                        <div class="meetup-detail">
+                            <span>📅</span>
+                            <span>23 January 2027</span>
+                        </div>
+
+                        <div class="meetup-detail">
+                            <span>🕒</span>
+                            <span>11:00 AM</span>
+                        </div>
+
+                        <div class="meetup-detail">
+                            <span>📍</span>
+                            <span>University Library</span>
+                        </div>
+
+                        <div class="meetup-detail">
+                            <span>🎓</span>
+                            <span>Taylor's University</span>
+                        </div>
+
+                    </div>
+
+                    <div class="meetup-capacity">
+                        <span>👥 Maximum participants</span>
+                        <strong>12</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="meetup-card-footer">
+
+                    <span class="meetup-organiser">
+                        StudySphere Example
+                    </span>
+
+                    <span class="meetup-format-label">Offline</span>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- =====================================
+                 SAMPLE MEETUP 4
+            ====================================== -->
+
+            <article class="meetup-card sample-meetup"
+                     data-search="creative design workshop graphic design ui ux figma portfolio design sunway university"
+                     data-category="academic workshop"
+                     data-format="online"
+                     data-university="sunway university">
+
+                <div class="meetup-card-top">
+
+                    <span class="meetup-category">Academic Workshop</span>
+
+                    <span class="meetup-example-label">Example Meetup</span>
+
+                </div>
+
+
+                <div class="meetup-card-content">
+
+                    <div class="meetup-card-icon">🎨</div>
+
+                    <h3>Creative Design Workshop</h3>
+
+                    <p class="meetup-description">
+                        Explore creative concepts, exchange design feedback
+                        and learn more about visual communication,
+                        UI/UX and digital design.
+                    </p>
+
+
+                    <div class="meetup-details">
+
+                        <div class="meetup-detail">
+                            <span>📅</span>
+                            <span>27 January 2027</span>
+                        </div>
+
+                        <div class="meetup-detail">
+                            <span>🕒</span>
+                            <span>4:00 PM</span>
+                        </div>
+
+                        <div class="meetup-detail">
+                            <span>💻</span>
+                            <span>Online · Zoom</span>
+                        </div>
+
+                        <div class="meetup-detail">
+                            <span>🎓</span>
+                            <span>Sunway University</span>
+                        </div>
+
+                    </div>
+
+                    <div class="meetup-capacity">
+                        <span>👥 Maximum participants</span>
+                        <strong>18</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="meetup-card-footer">
+
+                    <span class="meetup-organiser">
+                        StudySphere Example
+                    </span>
+
+                    <span class="meetup-format-label">Online</span>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- =====================================
+                 REAL DATABASE MEETUPS
+            ====================================== -->
+
+            <article class="meetup-card database-meetup"
+                     th:each="meetup : ${meetups}"
+                     th:attr="
+                        data-search=|${meetup.title} ${meetup.description} ${meetup.category} ${meetup.university} ${meetup.format} ${meetup.location} ${meetup.meetingPlatform}|,
+                        data-category=${#strings.toLowerCase(meetup.category)},
+                        data-format=${#strings.toLowerCase(meetup.format)},
+                        data-university=${#strings.toLowerCase(meetup.university)}">
+
+                <div class="meetup-card-top">
+
+                    <span class="meetup-category"
+                          th:text="${meetup.category}">
+                        Study Session
+                    </span>
+
+                    <span class="meetup-status"
+                          th:text="${meetup.status}">
+                        Open
+                    </span>
+
+                </div>
+
+
+                <div class="meetup-card-content">
+
+                    <div class="meetup-card-icon">📅</div>
+
+                    <h3 th:text="${meetup.title}">
+                        Meetup Title
+                    </h3>
+
+                    <p class="meetup-description"
+                       th:text="${meetup.description}">
+                        Meetup description.
+                    </p>
+
+
+                    <div class="meetup-details">
+
+                        <div class="meetup-detail">
+                            <span>📅</span>
+
+                            <span th:text="${#temporals.format(meetup.date, 'dd MMM yyyy')}">
+                                20 Jan 2027
+                            </span>
+                        </div>
+
+
+                        <div class="meetup-detail">
+                            <span>🕒</span>
+
+                            <span th:text="${#temporals.format(meetup.time, 'hh:mm a')}">
+                                3:00 PM
+                            </span>
+                        </div>
+
+
+                        <div class="meetup-detail">
+
+                            <span th:if="${meetup.format == 'Online'}">💻</span>
+                            <span th:if="${meetup.format == 'Offline'}">📍</span>
+
+                            <span th:if="${meetup.format == 'Online'}"
+                                  th:text="${meetup.meetingPlatform}">
+                                Google Meet
+                            </span>
+
+                            <span th:if="${meetup.format == 'Offline'}"
+                                  th:text="${meetup.location}">
+                                University Library
+                            </span>
+
+                        </div>
+
+
+                        <div class="meetup-detail">
+                            <span>🎓</span>
+
+                            <span th:text="${meetup.university}">
+                                Sunway University
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="meetup-capacity"
+                         th:if="${meetup.capacity != null}">
+
+                        <span>👥 Maximum participants</span>
+
+                        <strong th:text="${meetup.capacity}">
+                            20
+                        </strong>
+
+                    </div>
+
+                    <div class="meetup-capacity"
+                         th:if="${meetup.capacity == null}">
+
+                        <span>👥</span>
+                        <span>No participant limit specified</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="meetup-card-footer">
+
+                    <div class="meetup-organiser">
+
+                        <span class="organiser-label">Organised by</span>
+
+                        <strong th:if="${meetup.creator != null}"
+                                th:text="${meetup.creator.fullName}">
+                            Student Name
+                        </strong>
+
+                    </div>
+
+                    <span class="meetup-format-label"
+                          th:text="${meetup.format}">
+                        Offline
+                    </span>
+
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <!-- NO SEARCH RESULTS -->
+        <div class="meetup-no-results"
+             id="meetupNoResults"
+             style="display: none;">
+
+            <div class="meetup-empty-icon">🔎</div>
+
+            <h3>No matching meetups found</h3>
+
+            <p>
+                Try adjusting your search or clearing your filters.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    <p>© 2026 StudySphere. Connecting students, creating opportunities.</p>
+</footer>
+
+
+<!-- SEARCH AND FILTER FUNCTIONALITY -->
+<script>
+
+    const meetupSearch = document.getElementById("meetupSearch");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const formatFilter = document.getElementById("formatFilter");
+    const universityFilter = document.getElementById("universityFilter");
+
+    const meetupCards = document.querySelectorAll(".meetup-card");
+    const meetupResultCount = document.getElementById("meetupResultCount");
+    const meetupNoResults = document.getElementById("meetupNoResults");
+    const clearFiltersButton = document.getElementById("clearMeetupFilters");
+
+
+    function filterMeetups() {
+
+        const searchValue = meetupSearch.value.trim().toLowerCase();
+        const categoryValue = categoryFilter.value.toLowerCase();
+        const formatValue = formatFilter.value.toLowerCase();
+        const universityValue = universityFilter.value.toLowerCase();
+
+        let visibleCount = 0;
+
+
+        meetupCards.forEach(card => {
+
+            const searchData = (card.dataset.search || "").toLowerCase();
+            const category = (card.dataset.category || "").toLowerCase();
+            const format = (card.dataset.format || "").toLowerCase();
+            const university = (card.dataset.university || "").toLowerCase();
+
+
+            const matchesSearch = searchData.includes(searchValue);
+
+            const matchesCategory =
+                categoryValue === "all" || category === categoryValue;
+
+            const matchesFormat =
+                formatValue === "all" || format === formatValue;
+
+            const matchesUniversity =
+                universityValue === "all" ||
+                university.includes(universityValue);
+
+
+            const visible =
+                matchesSearch &&
+                matchesCategory &&
+                matchesFormat &&
+                matchesUniversity;
+
+
+            card.style.display = visible ? "" : "none";
+
+
+            if (visible) {
+                visibleCount++;
+            }
+
+        });
+
+
+        meetupResultCount.textContent =
+            visibleCount + (visibleCount === 1 ? " meetup found" : " meetups found");
+
+
+        meetupNoResults.style.display =
+            visibleCount === 0 ? "block" : "none";
+
+    }
+
+
+    meetupSearch.addEventListener("input", filterMeetups);
+    categoryFilter.addEventListener("change", filterMeetups);
+    formatFilter.addEventListener("change", filterMeetups);
+    universityFilter.addEventListener("change", filterMeetups);
+
+
+    clearFiltersButton.addEventListener("click", function () {
+
+        meetupSearch.value = "";
+        categoryFilter.value = "all";
+        formatFilter.value = "all";
+        universityFilter.value = "all";
+
+        filterMeetups();
+
+    });
+
+
+    filterMeetups();
+
+</script>
+
+</body>
+</html>

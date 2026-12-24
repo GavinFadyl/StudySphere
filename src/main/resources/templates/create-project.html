@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Project | StudySphere</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="create-project-page">
+
+    <div class="create-project-container">
+
+        <a href="/projects" class="back-link">← Back to Projects</a>
+
+        <div class="create-project-heading">
+            <p class="eyebrow">START SOMETHING NEW</p>
+            <h1>Create Your <span>Project.</span></h1>
+            <p>
+                Share your idea, find the right collaborators,
+                and bring your academic project to life.
+            </p>
+        </div>
+
+        <form th:action="@{/projects/create}"
+              th:object="${project}"
+              method="post"
+              class="create-project-form">
+
+            <div class="form-section">
+                <h2>Project Information</h2>
+                <p>Tell other students what your project is about.</p>
+
+                <div class="project-form-group">
+                    <label for="title">Project Title *</label>
+                    <input type="text"
+                           id="title"
+                           th:field="*{title}"
+                           maxlength="150"
+                           placeholder="e.g. Campus Marketplace Platform"
+                           required>
+                </div>
+
+                <div class="project-form-group">
+                    <label for="description">Project Description *</label>
+                    <textarea id="description"
+                              th:field="*{description}"
+                              rows="5"
+                              maxlength="2000"
+                              placeholder="Describe your project, its objectives, and what you hope to achieve..."
+                              required></textarea>
+                </div>
+
+                <div class="project-form-group">
+                    <label for="category">Project Category *</label>
+                    <select id="category"
+                            th:field="*{category}"
+                            required>
+                        <option value="">Select a category</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Business">Business</option>
+                        <option value="Design">Design</option>
+                        <option value="Research">Research</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Collaboration Details</h2>
+                <p>Let potential teammates know what you're looking for.</p>
+
+                <div class="project-form-group">
+                    <label for="requiredSkills">Required Skills</label>
+                    <input type="text"
+                           id="requiredSkills"
+                           th:field="*{requiredSkills}"
+                           maxlength="500"
+                           placeholder="e.g. Java, UI/UX, Research, Marketing">
+                    <small>Separate multiple skills with commas.</small>
+                </div>
+
+                <div class="project-form-group">
+                    <label for="teamSize">Maximum Team Size *</label>
+                    <select id="teamSize"
+                            th:field="*{teamSize}"
+                            required>
+                        <option value="">Select team size</option>
+                        <option value="2">2 members</option>
+                        <option value="3">3 members</option>
+                        <option value="4">4 members</option>
+                        <option value="5">5 members</option>
+                        <option value="6">6 members</option>
+                        <option value="7">7 members</option>
+                        <option value="8">8 members</option>
+                        <option value="10">10 members</option>
+                    </select>
+                </div>
+
+                <div class="project-form-group">
+                    <label for="university">University *</label>
+                    <select id="university"
+                            th:field="*{university}"
+                            required>
+                        <option value="">Select university</option>
+                        <option value="Sunway University">Sunway University</option>
+                        <option value="Monash University">Monash University</option>
+                        <option value="Taylor's University">Taylor's University</option>
+                        <option value="Mixed Universities">Mixed Universities</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="create-project-actions">
+                <a href="/projects" class="cancel-project-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="submit-project-btn">
+                    Publish Project →
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 StudySphere. Connecting students, creating opportunities.</p>
+</footer>
+
+</body>
+</html>

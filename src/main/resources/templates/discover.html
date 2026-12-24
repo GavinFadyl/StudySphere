@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Discover Students | StudySphere</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<!-- REUSABLE NAVBAR -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+
+<!-- MAIN CONTENT -->
+<main class="discover-page">
+
+    <!-- PAGE INTRODUCTION -->
+    <section class="discover-heading">
+
+        <p class="eyebrow">ACADEMIC NETWORKING</p>
+
+        <h1>Find Your Study People.</h1>
+
+        <p>
+            Connect with students across universities who share your
+            interests, skills and academic goals.
+        </p>
+
+    </section>
+
+
+    <!-- SEARCH AND FILTERS -->
+    <section class="discover-filters">
+
+        <div class="discover-search">
+
+            <label for="studentSearch">Search Students</label>
+
+            <input
+                    type="text"
+                    id="studentSearch"
+                    placeholder="Search by name, skill or interest..."
+            >
+
+        </div>
+
+
+        <div class="discover-filter-grid">
+
+            <!-- UNIVERSITY -->
+            <div>
+
+                <label for="universityFilter">University</label>
+
+                <select id="universityFilter">
+
+                    <option value="all">All Universities</option>
+                    <option value="sunway">Sunway University</option>
+                    <option value="monash">Monash University Malaysia</option>
+                    <option value="taylors">Taylor's University</option>
+                    <option value="other">Other Universities</option>
+                    <option value="mixed">Mixed (Sunway, Monash, Taylor's)</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- STUDY TOPIC -->
+            <div>
+
+                <label for="topicFilter">Study Topic</label>
+
+                <select id="topicFilter">
+
+                    <option value="all">All Study Topics</option>
+                    <option value="computer science">Computer Science & IT</option>
+                    <option value="business">Business & Management</option>
+                    <option value="engineering">Engineering</option>
+                    <option value="design">Design & Creative Arts</option>
+                    <option value="science">Science & Mathematics</option>
+                    <option value="social sciences">Social Sciences</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- COLLABORATION TYPE -->
+            <div>
+
+                <label for="goalFilter">Looking For</label>
+
+                <select id="goalFilter">
+
+                    <option value="all">All Collaboration Types</option>
+                    <option value="study buddy">Study Buddies</option>
+                    <option value="assignment">Assignment Partners</option>
+                    <option value="project">Project Teammates</option>
+                    <option value="exam">Exam Revision</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STUDENT RESULTS -->
+    <section class="discover-results">
+
+        <div class="discover-results-heading">
+
+            <div>
+
+                <h2>Explore Students</h2>
+
+                <p>Discover people to learn and collaborate with.</p>
+
+            </div>
+
+            <span id="studentCount">4 students</span>
+
+        </div>
+
+
+        <div class="student-grid" id="studentGrid">
+
+
+            <!-- STUDENT 1 -->
+            <article class="student-card"
+                     data-university="sunway"
+                     data-topic="business"
+                     data-goal="study buddy assignment"
+                     data-search="alex tan marketing business finance presentation">
+
+                <div class="student-avatar">AT</div>
+
+                <div class="student-info">
+
+                    <span class="student-university">Sunway University</span>
+
+                    <h3>Alex Tan</h3>
+
+                    <p class="student-programme">Business Management</p>
+
+                    <p class="student-description">
+                        Interested in marketing strategies, business
+                        discussions and learning through collaboration.
+                    </p>
+
+                    <div class="student-tags">
+                        <span>Marketing</span>
+                        <span>Finance</span>
+                        <span>Presentation</span>
+                    </div>
+
+                    <div class="student-goal">
+                        Looking for: Study Buddies, Assignment Partners
+                    </div>
+
+                    <a href="/login" class="student-button">View Profile</a>
+
+                </div>
+
+            </article>
+
+
+            <!-- STUDENT 2 -->
+            <article class="student-card"
+                     data-university="monash"
+                     data-topic="computer science"
+                     data-goal="project study buddy"
+                     data-search="jessica lim programming web development coding">
+
+                <div class="student-avatar">JL</div>
+
+                <div class="student-info">
+
+                    <span class="student-university">Monash University Malaysia</span>
+
+                    <h3>Jessica Lim</h3>
+
+                    <p class="student-programme">Computer Science</p>
+
+                    <p class="student-description">
+                        Enjoys coding, exploring web technologies and
+                        working on technical projects with others.
+                    </p>
+
+                    <div class="student-tags">
+                        <span>Programming</span>
+                        <span>Web Development</span>
+                        <span>Java</span>
+                    </div>
+
+                    <div class="student-goal">
+                        Looking for: Project Teammates, Study Buddies
+                    </div>
+
+                    <a href="/login" class="student-button">View Profile</a>
+
+                </div>
+
+            </article>
+
+
+            <!-- STUDENT 3 -->
+            <article class="student-card"
+                     data-university="taylors"
+                     data-topic="design"
+                     data-goal="project assignment"
+                     data-search="daniel lee graphic design creative visual branding">
+
+                <div class="student-avatar">DL</div>
+
+                <div class="student-info">
+
+                    <span class="student-university">Taylor's University</span>
+
+                    <h3>Daniel Lee</h3>
+
+                    <p class="student-programme">Creative Media Design</p>
+
+                    <p class="student-description">
+                        Passionate about visual storytelling, creative
+                        concepts and exchanging design feedback.
+                    </p>
+
+                    <div class="student-tags">
+                        <span>Graphic Design</span>
+                        <span>Branding</span>
+                        <span>Creativity</span>
+                    </div>
+
+                    <div class="student-goal">
+                        Looking for: Project Teammates, Assignment Partners
+                    </div>
+
+                    <a href="/login" class="student-button">View Profile</a>
+
+                </div>
+
+            </article>
+
+
+            <!-- STUDENT 4 -->
+            <article class="student-card"
+                     data-university="other"
+                     data-topic="science"
+                     data-goal="exam study buddy"
+                     data-search="sarah wong statistics mathematics research biology">
+
+                <div class="student-avatar">SW</div>
+
+                <div class="student-info">
+
+                    <span class="student-university">Other University</span>
+
+                    <h3>Sarah Wong</h3>
+
+                    <p class="student-programme">Applied Science</p>
+
+                    <p class="student-description">
+                        Interested in research, statistics and preparing
+                        for examinations with fellow students.
+                    </p>
+
+                    <div class="student-tags">
+                        <span>Statistics</span>
+                        <span>Research</span>
+                        <span>Biology</span>
+                    </div>
+
+                    <div class="student-goal">
+                        Looking for: Exam Revision, Study Buddies
+                    </div>
+
+                    <a href="/login" class="student-button">View Profile</a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <!-- EMPTY SEARCH RESULT -->
+        <p id="noStudents" class="no-students" style="display:none;">
+            No students match your search. Try adjusting your filters.
+        </p>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer>
+    © 2026 StudySphere. Connecting students through learning.
+</footer>
+
+
+<!-- SEARCH AND FILTER FUNCTIONALITY -->
+<script>
+
+    const searchInput = document.getElementById("studentSearch");
+
+    const universityFilter = document.getElementById("universityFilter");
+
+    const topicFilter = document.getElementById("topicFilter");
+
+    const goalFilter = document.getElementById("goalFilter");
+
+
+    function filterStudents() {
+
+        const search = searchInput.value.toLowerCase().trim();
+
+        const university = universityFilter.value;
+
+        const topic = topicFilter.value;
+
+        const goal = goalFilter.value;
+
+        const students = document.querySelectorAll(".student-card");
+
+        let visibleCount = 0;
+
+
+        students.forEach(student => {
+
+            const studentUniversity = student.dataset.university;
+
+            const studentTopic = student.dataset.topic;
+
+            const studentGoals = student.dataset.goal;
+
+            const studentSearch = student.dataset.search;
+
+
+            const matchesUniversity =
+                university === "all" ||
+                studentUniversity === university ||
+                (university === "mixed" &&
+                    ["sunway", "monash", "taylors"].includes(studentUniversity));
+
+
+            const matchesTopic =
+                topic === "all" || studentTopic === topic;
+
+
+            const matchesGoal =
+                goal === "all" || studentGoals.split(" ").includes(goal);
+
+
+            const matchesSearch =
+                studentSearch.includes(search) ||
+                student.textContent.toLowerCase().includes(search);
+
+
+            if (
+                matchesUniversity &&
+                matchesTopic &&
+                matchesGoal &&
+                matchesSearch
+            ) {
+
+                student.style.display = "";
+
+                visibleCount++;
+
+            } else {
+
+                student.style.display = "none";
+
+            }
+
+        });
+
+
+        document.getElementById("studentCount").textContent =
+            visibleCount +
+            (visibleCount === 1 ? " student" : " students");
+
+
+        document.getElementById("noStudents").style.display =
+            visibleCount === 0 ? "block" : "none";
+
+    }
+
+
+    searchInput.addEventListener("input", filterStudents);
+
+    universityFilter.addEventListener("change", filterStudents);
+
+    topicFilter.addEventListener("change", filterStudents);
+
+    goalFilter.addEventListener("change", filterStudents);
+
+</script>
+
+</body>
+</html>

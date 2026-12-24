@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | StudySphere</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="projects-page">
+
+    <section class="projects-header">
+        <p class="eyebrow">COLLABORATE AND CREATE</p>
+        <h1>Discover <span>Projects.</span></h1>
+        <p>
+            Find exciting academic projects, connect with students,
+            and build something meaningful together.
+        </p>
+
+        <a th:href="${loggedIn} ? @{/projects/create} : @{/login}"
+           class="btn btn-primary">
+            + Create a Project
+        </a>
+    </section>
+
+    <section class="projects-content">
+
+        <div class="projects-results">
+            <div>
+                <h2>Available Projects</h2>
+                <p>Explore opportunities posted by students.</p>
+            </div>
+
+            <span id="projectCount">0 projects available</span>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="project-filters">
+
+            <div class="project-search">
+                <input
+                        type="text"
+                        id="projectSearch"
+                        placeholder="Search projects, skills or keywords...">
+            </div>
+
+            <div class="project-filter-group">
+
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Business">Business</option>
+                    <option value="Design">Design</option>
+                    <option value="Research">Research</option>
+                </select>
+
+                <select id="universityFilter">
+                    <option value="">All Universities</option>
+                    <option value="Sunway University">Sunway University</option>
+                    <option value="Monash University">Monash University</option>
+                    <option value="Taylor's University">Taylor's University</option>
+                    <option value="Mixed Universities">Mixed Universities</option>
+                </select>
+
+                <button type="button" id="clearFilters">
+                    Clear Filters
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- PROJECT CARDS -->
+        <div class="project-grid" id="projectGrid">
+
+            <!-- SAMPLE PROJECT 1 -->
+            <article class="project-card"
+                     data-category="Technology"
+                     data-university="Mixed Universities">
+
+                <div class="project-card-top">
+                    <span class="project-category">Technology</span>
+                    <span class="project-status">Sample Project</span>
+                </div>
+
+                <h3>Campus Marketplace Platform</h3>
+
+                <p class="project-description">
+                    A student-focused online marketplace that allows
+                    university students to buy and sell second-hand
+                    items within their campus community.
+                </p>
+
+                <div class="project-details">
+                    <p><strong>University:</strong> Mixed Universities</p>
+                    <p><strong>Team Size:</strong> 3–5 members</p>
+                    <p><strong>Required Skills:</strong> Java, Web Development, UI/UX</p>
+                </div>
+
+                <div class="project-card-footer">
+                    <span>StudySphere Example</span>
+                    <span class="view-project-btn">Sample</span>
+                </div>
+
+            </article>
+
+            <!-- SAMPLE PROJECT 2 -->
+            <article class="project-card"
+                     data-category="Business"
+                     data-university="Sunway University">
+
+                <div class="project-card-top">
+                    <span class="project-category">Business</span>
+                    <span class="project-status">Sample Project</span>
+                </div>
+
+                <h3>Student Startup Initiative</h3>
+
+                <p class="project-description">
+                    A collaborative student startup project focused
+                    on developing innovative business ideas and
+                    exploring opportunities for young entrepreneurs.
+                </p>
+
+                <div class="project-details">
+                    <p><strong>University:</strong> Sunway University</p>
+                    <p><strong>Team Size:</strong> 2–4 members</p>
+                    <p><strong>Required Skills:</strong> Marketing, Business Strategy, Research</p>
+                </div>
+
+                <div class="project-card-footer">
+                    <span>StudySphere Example</span>
+                    <span class="view-project-btn">Sample</span>
+                </div>
+
+            </article>
+
+            <!-- SAMPLE PROJECT 3 -->
+            <article class="project-card"
+                     data-category="Design"
+                     data-university="Taylor's University">
+
+                <div class="project-card-top">
+                    <span class="project-category">Design</span>
+                    <span class="project-status">Sample Project</span>
+                </div>
+
+                <h3>Digital Portfolio Showcase</h3>
+
+                <p class="project-description">
+                    A digital portfolio platform designed to help
+                    creative students showcase their work, exchange
+                    feedback, and collaborate on design projects.
+                </p>
+
+                <div class="project-details">
+                    <p><strong>University:</strong> Taylor's University</p>
+                    <p><strong>Team Size:</strong> 3–4 members</p>
+                    <p><strong>Required Skills:</strong> Graphic Design, Figma, Branding</p>
+                </div>
+
+                <div class="project-card-footer">
+                    <span>StudySphere Example</span>
+                    <span class="view-project-btn">Sample</span>
+                </div>
+
+            </article>
+
+            <!-- SAMPLE PROJECT 4 -->
+            <article class="project-card"
+                     data-category="Research"
+                     data-university="Monash University">
+
+                <div class="project-card-top">
+                    <span class="project-category">Research</span>
+                    <span class="project-status">Sample Project</span>
+                </div>
+
+                <h3>Student Wellbeing Research</h3>
+
+                <p class="project-description">
+                    A research initiative exploring student wellbeing,
+                    academic stress, and the relationship between
+                    university life and mental health.
+                </p>
+
+                <div class="project-details">
+                    <p><strong>University:</strong> Monash University</p>
+                    <p><strong>Team Size:</strong> 2–5 members</p>
+                    <p><strong>Required Skills:</strong> Data Analysis, Research, Statistics</p>
+                </div>
+
+                <div class="project-card-footer">
+                    <span>StudySphere Example</span>
+                    <span class="view-project-btn">Sample</span>
+                </div>
+
+            </article>
+
+            <!-- USER-SUBMITTED PROJECTS -->
+            <article class="project-card"
+                     th:each="project : ${projects}"
+                     th:attr="data-category=${project.category},
+                              data-university=${project.university}">
+
+                <div class="project-card-top">
+                    <span class="project-category"
+                          th:text="${project.category}">
+                        Technology
+                    </span>
+
+                    <span class="project-status"
+                          th:text="${project.status}">
+                        Recruiting
+                    </span>
+                </div>
+
+                <h3 th:text="${project.title}">Project Title</h3>
+
+                <p class="project-description"
+                   th:text="${project.description}">
+                    Project description.
+                </p>
+
+                <div class="project-details">
+                    <p>
+                        <strong>University:</strong>
+                        <span th:text="${project.university}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Team Size:</strong>
+                        <span th:text="${project.teamSize} + ' members'"></span>
+                    </p>
+
+                    <p>
+                        <strong>Required Skills:</strong>
+                        <span th:text="${project.requiredSkills != null && !project.requiredSkills.isBlank() ? project.requiredSkills : 'Not specified'}"></span>
+                    </p>
+                </div>
+
+                <div class="project-card-footer">
+                    <span th:text="${project.creator.fullName}">
+                        Project Creator
+                    </span>
+
+                    <a th:href="@{/projects/{id}(id=${project.id})}"
+                       class="view-project-btn">
+                        View Project →
+                    </a>
+                </div>
+
+            </article>
+
+        </div>
+
+        <!-- NO RESULTS MESSAGE -->
+        <div id="noProjectsMessage"
+             class="empty-projects"
+             style="display: none;">
+
+            <h3>No projects found</h3>
+            <p>Try changing your search or filters to find other projects.</p>
+
+            <button type="button" id="resetNoResults">
+                Clear All Filters
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 StudySphere. Connecting students, creating opportunities.</p>
+</footer>
+
+<script>
+    const searchInput = document.getElementById("projectSearch");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const universityFilter = document.getElementById("universityFilter");
+    const clearFilters = document.getElementById("clearFilters");
+    const resetNoResults = document.getElementById("resetNoResults");
+    const projectCount = document.getElementById("projectCount");
+    const noProjectsMessage = document.getElementById("noProjectsMessage");
+
+    function filterProjects() {
+
+        const searchValue = searchInput.value.toLowerCase().trim();
+        const selectedCategory = categoryFilter.value.toLowerCase();
+        const selectedUniversity = universityFilter.value.toLowerCase();
+
+        const cards = document.querySelectorAll(".project-card");
+
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+
+            const cardText = card.innerText.toLowerCase();
+            const cardCategory =
+                (card.dataset.category || "").toLowerCase();
+            const cardUniversity =
+                (card.dataset.university || "").toLowerCase();
+
+            const matchesSearch = cardText.includes(searchValue);
+
+            const matchesCategory =
+                selectedCategory === "" ||
+                cardCategory === selectedCategory;
+
+            const matchesUniversity =
+                selectedUniversity === "" ||
+                cardUniversity === selectedUniversity;
+
+            const isVisible =
+                matchesSearch && matchesCategory && matchesUniversity;
+
+            card.style.display = isVisible ? "" : "none";
+
+            if (isVisible) {
+                visibleCount++;
+            }
+        });
+
+        projectCount.textContent =
+            visibleCount + (visibleCount === 1
+                ? " project available"
+                : " projects available");
+
+        noProjectsMessage.style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+
+    function resetFilters() {
+        searchInput.value = "";
+        categoryFilter.value = "";
+        universityFilter.value = "";
+        filterProjects();
+    }
+
+    searchInput.addEventListener("input", filterProjects);
+    categoryFilter.addEventListener("change", filterProjects);
+    universityFilter.addEventListener("change", filterProjects);
+
+    clearFilters.addEventListener("click", resetFilters);
+    resetNoResults.addEventListener("click", resetFilters);
+
+    filterProjects();
+</script>
+
+</body>
+</html>

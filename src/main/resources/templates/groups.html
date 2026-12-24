@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Study Groups | StudySphere</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<!-- REUSABLE NAVBAR -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+
+<!-- MAIN CONTENT -->
+<main class="groups-page">
+
+    <!-- PAGE INTRODUCTION -->
+    <section class="groups-heading">
+
+        <p class="eyebrow">ACADEMIC COLLABORATION</p>
+
+        <h1>Find Your Study Community.</h1>
+
+        <p>
+            Connect with students across universities, share knowledge
+            and learn together. Find a community that matches your
+            academic interests and goals.
+        </p>
+
+    </section>
+
+
+    <!-- SEARCH AND FILTERS -->
+    <section class="groups-filters">
+
+        <!-- UNIVERSITY -->
+        <div class="filter-group">
+
+            <label for="universityFilter">University</label>
+
+            <select id="universityFilter">
+
+                <option value="all">All Universities</option>
+                <option value="Sunway University">Sunway University</option>
+                <option value="Monash University Malaysia">Monash University Malaysia</option>
+                <option value="Taylor's University">Taylor's University</option>
+                <option value="Other">Other Universities</option>
+                <option value="mixed">Mixed (Sunway, Monash, Taylor's)</option>
+
+            </select>
+
+        </div>
+
+
+        <!-- STUDY TOPIC -->
+        <div class="filter-group">
+
+            <label for="topicFilter">Study Topic</label>
+
+            <select id="topicFilter">
+
+                <option value="all">All Study Topics</option>
+                <option value="Computer Science">Computer Science & IT</option>
+                <option value="Business">Business & Management</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Design">Design & Creative Arts</option>
+                <option value="Science">Science & Mathematics</option>
+                <option value="Social Sciences">Social Sciences</option>
+                <option value="General Studies">General Studies</option>
+
+            </select>
+
+        </div>
+
+
+        <!-- SEARCH -->
+        <div class="filter-group">
+
+            <label for="searchInput">Search Groups</label>
+
+            <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by group name..."
+            >
+
+        </div>
+
+    </section>
+
+
+    <!-- GROUP RESULTS HEADING -->
+    <section class="groups-results">
+
+        <div class="groups-results-heading">
+
+            <div>
+                <h2>Explore Study Groups</h2>
+
+                <p>
+                    Find people to study, exchange ideas and grow with.
+                </p>
+            </div>
+
+            <a href="/login" class="create-group-btn">
+                + Create a Group
+            </a>
+
+        </div>
+
+
+        <!-- GROUP CARDS -->
+        <div class="groups-grid" id="groupList">
+
+
+            <!-- GROUP 1 -->
+            <article class="group-card"
+                     data-university="mixed"
+                     data-topic="Computer Science">
+
+                <div class="group-card-body">
+
+                    <div class="group-card-top">
+                        <span class="group-icon">💻</span>
+                        <span class="group-badge">Computer Science & IT</span>
+                    </div>
+
+                    <h3>Programming Study Circle</h3>
+
+                    <p class="group-university">
+                        Mixed Universities
+                    </p>
+
+                    <p class="group-description">
+                        Learn programming, practise coding and exchange
+                        technical knowledge with students from different
+                        universities.
+                    </p>
+
+                    <div class="group-focus">
+                        <span>Study focus</span>
+                        <p>Programming and Web Development</p>
+                    </div>
+
+                    <div class="group-card-footer">
+
+                        <span class="group-type">Cross-university</span>
+
+                        <a href="/login" class="join-group-btn">
+                            Join Group →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- GROUP 2 -->
+            <article class="group-card"
+                     data-university="Sunway University"
+                     data-topic="Business">
+
+                <div class="group-card-body">
+
+                    <div class="group-card-top">
+                        <span class="group-icon">📊</span>
+                        <span class="group-badge">Business & Management</span>
+                    </div>
+
+                    <h3>Business & Marketing Hub</h3>
+
+                    <p class="group-university">
+                        Sunway University
+                    </p>
+
+                    <p class="group-description">
+                        Discuss marketing strategies, business ideas
+                        and real-world case studies with fellow
+                        business students.
+                    </p>
+
+                    <div class="group-focus">
+                        <span>Study focus</span>
+                        <p>Marketing and Entrepreneurship</p>
+                    </div>
+
+                    <div class="group-card-footer">
+
+                        <span class="group-type">University group</span>
+
+                        <a href="/login" class="join-group-btn">
+                            Join Group →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- GROUP 3 -->
+            <article class="group-card"
+                     data-university="Monash University Malaysia"
+                     data-topic="Science">
+
+                <div class="group-card-body">
+
+                    <div class="group-card-top">
+                        <span class="group-icon">🧮</span>
+                        <span class="group-badge">Science & Mathematics</span>
+                    </div>
+
+                    <h3>Mathematics Support Group</h3>
+
+                    <p class="group-university">
+                        Monash University Malaysia
+                    </p>
+
+                    <p class="group-description">
+                        Work through mathematical problems, share
+                        learning resources and prepare for examinations.
+                    </p>
+
+                    <div class="group-focus">
+                        <span>Study focus</span>
+                        <p>Mathematics and Statistics</p>
+                    </div>
+
+                    <div class="group-card-footer">
+
+                        <span class="group-type">University group</span>
+
+                        <a href="/login" class="join-group-btn">
+                            Join Group →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- GROUP 4 -->
+            <article class="group-card"
+                     data-university="Taylor's University"
+                     data-topic="Design">
+
+                <div class="group-card-body">
+
+                    <div class="group-card-top">
+                        <span class="group-icon">🎨</span>
+                        <span class="group-badge">Design & Creative Arts</span>
+                    </div>
+
+                    <h3>Creative Design Community</h3>
+
+                    <p class="group-university">
+                        Taylor's University
+                    </p>
+
+                    <p class="group-description">
+                        Share creative ideas, discuss design concepts
+                        and exchange constructive feedback on projects.
+                    </p>
+
+                    <div class="group-focus">
+                        <span>Study focus</span>
+                        <p>Graphic and Interior Design</p>
+                    </div>
+
+                    <div class="group-card-footer">
+
+                        <span class="group-type">University group</span>
+
+                        <a href="/login" class="join-group-btn">
+                            Join Group →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+
+        <!-- EMPTY RESULTS -->
+        <p id="noResults" class="no-groups" style="display:none;">
+            No study groups match your filters.
+            Try adjusting your search.
+        </p>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer>
+    © 2026 StudySphere. Connecting students through learning.
+</footer>
+
+
+<!-- FILTER FUNCTIONALITY -->
+<script>
+
+    const universityFilter =
+        document.getElementById("universityFilter");
+
+    const topicFilter =
+        document.getElementById("topicFilter");
+
+    const searchInput =
+        document.getElementById("searchInput");
+
+
+    function filterGroups() {
+
+        const university = universityFilter.value;
+
+        const topic = topicFilter.value;
+
+        const search = searchInput.value.toLowerCase().trim();
+
+        const groups = document.querySelectorAll(".group-card");
+
+        let visibleCount = 0;
+
+
+        groups.forEach(group => {
+
+            const groupUniversity = group.dataset.university;
+
+            const groupTopic = group.dataset.topic;
+
+            const groupName = group.textContent.toLowerCase();
+
+
+            const matchesUniversity =
+                university === "all" ||
+                groupUniversity === university ||
+                (
+                    university === "mixed" &&
+                    groupUniversity === "mixed"
+                );
+
+
+            const matchesTopic =
+                topic === "all" || groupTopic === topic;
+
+
+            const matchesSearch =
+                groupName.includes(search);
+
+
+            if (
+                matchesUniversity &&
+                matchesTopic &&
+                matchesSearch
+            ) {
+
+                group.style.display = "";
+
+                visibleCount++;
+
+            } else {
+
+                group.style.display = "none";
+
+            }
+
+        });
+
+
+        document.getElementById("noResults").style.display =
+            visibleCount === 0 ? "block" : "none";
+
+    }
+
+
+    universityFilter.addEventListener("change", filterGroups);
+
+    topicFilter.addEventListener("change", filterGroups);
+
+    searchInput.addEventListener("input", filterGroups);
+
+</script>
+
+</body>
+</html>

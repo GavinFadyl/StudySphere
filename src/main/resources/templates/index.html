@@ -1,0 +1,464 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudySphere | Find Your Academic Community</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+        /* HOMEPAGE */
+
+        .home-hero {
+            background: #F7F6F0;
+            padding: 100px 8%;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: #DCE5D8;
+            color: #52694D;
+            padding: 9px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .home-hero h1 {
+            color: #343B35;
+            font-size: clamp(36px, 5vw, 58px);
+            line-height: 1.2;
+            margin-bottom: 22px;
+        }
+
+        .home-hero h1 span {
+            color: #71866B;
+        }
+
+        .home-hero p {
+            color: #747D74;
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: 0 auto 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-buttons a {
+            padding: 14px 25px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .hero-primary {
+            background: #71866B;
+            color: white;
+        }
+
+        .hero-primary:hover {
+            background: #52694D;
+        }
+
+        .hero-secondary {
+            border: 1px solid #71866B;
+            color: #52694D;
+        }
+
+        .hero-secondary:hover {
+            background: #DCE5D8;
+        }
+
+        /* FEATURES */
+
+        .home-features {
+            padding: 85px 8%;
+            background: #FFFFFF;
+            text-align: center;
+        }
+
+        .section-heading {
+            max-width: 650px;
+            margin: 0 auto 45px;
+        }
+
+        .section-heading h2 {
+            color: #343B35;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .section-heading p {
+            color: #747D74;
+            line-height: 1.7;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1150px;
+            margin: auto;
+            text-align: left;
+        }
+
+        .feature-card {
+            padding: 30px;
+            background: #F7F6F0;
+            border: 1px solid #E6E9E1;
+            border-radius: 15px;
+            transition: transform 0.2s ease,
+                        box-shadow 0.2s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(52, 59, 53, 0.07);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #DCE5D8;
+            border-radius: 12px;
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: #343B35;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #747D74;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .feature-card a {
+            color: #52694D;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .feature-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* CALL TO ACTION */
+
+        .home-cta {
+            background: #DCE5D8;
+            padding: 75px 20px;
+            text-align: center;
+        }
+
+        .home-cta h2 {
+            color: #343B35;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .home-cta p {
+            color: #52694D;
+            margin-bottom: 28px;
+            line-height: 1.7;
+        }
+
+        .home-cta a {
+            display: inline-block;
+            background: #71866B;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .home-cta a:hover {
+            background: #52694D;
+        }
+
+        /* FOOTER */
+
+        .home-footer {
+            background: #343B35;
+            color: #FFFFFF;
+            padding: 30px 8%;
+            text-align: center;
+        }
+
+        .home-footer p {
+            color: #DCE5D8;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        @media (max-width: 850px) {
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .home-hero {
+                padding: 75px 6%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .home-hero h1 {
+                font-size: 36px;
+            }
+
+            .home-features {
+                padding: 60px 6%;
+            }
+
+            .home-cta h2 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- REUSABLE DYNAMIC NAVBAR -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+
+<!-- HERO SECTION -->
+<section class="home-hero">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">
+            Your Academic Community Starts Here
+        </span>
+
+        <h1>
+            Find Your People.<br>
+            <span>Grow Together.</span>
+        </h1>
+
+        <p>
+            StudySphere connects university students with compatible
+            academic collaborators. Discover people who share your
+            interests, build study groups, find project teammates,
+            and grow your academic network.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="/discover" class="hero-primary">
+                Discover Students
+            </a>
+
+            <a href="/groups" class="hero-secondary">
+                Explore Study Groups
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES SECTION -->
+<section class="home-features">
+
+    <div class="section-heading">
+
+        <h2>Everything You Need to Collaborate</h2>
+
+        <p>
+            More than just a student directory.
+            StudySphere brings academic networking and collaboration
+            together in one place.
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <!-- DISCOVER -->
+        <div class="feature-card">
+
+            <div class="feature-icon">🔎</div>
+
+            <h3>Discover Students</h3>
+
+            <p>
+                Find students who match your academic interests,
+                skills, programmes, and collaboration preferences.
+            </p>
+
+            <a href="/discover">
+                Explore students →
+            </a>
+
+        </div>
+
+
+        <!-- STUDY GROUPS -->
+        <div class="feature-card">
+
+            <div class="feature-icon">👥</div>
+
+            <h3>Study Groups</h3>
+
+            <p>
+                Join existing study groups or connect with other
+                students to learn, discuss, and prepare together.
+            </p>
+
+            <a href="/groups">
+                Explore groups →
+            </a>
+
+        </div>
+
+
+        <!-- PROJECTS -->
+        <div class="feature-card">
+
+            <div class="feature-icon">💡</div>
+
+            <h3>Project Collaboration</h3>
+
+            <p>
+                Find suitable teammates for university assignments,
+                academic projects, and creative collaborations.
+            </p>
+
+            <a href="/projects">
+                Explore projects →
+            </a>
+
+        </div>
+
+
+        <!-- MEETUPS -->
+        <div class="feature-card">
+
+            <div class="feature-icon">📅</div>
+
+            <h3>Academic Meetups</h3>
+
+            <p>
+                Discover opportunities to meet other students,
+                exchange ideas, and participate in academic activities.
+            </p>
+
+            <a href="/meetups">
+                Explore meetups →
+            </a>
+
+        </div>
+
+
+        <!-- COMPATIBILITY -->
+        <div class="feature-card">
+
+            <div class="feature-icon">✨</div>
+
+            <h3>Compatibility Matching</h3>
+
+            <p>
+                Discover potential collaborators through shared
+                interests, complementary skills, career goals,
+                and academic compatibility.
+            </p>
+
+            <a href="/discover">
+                Find compatible students →
+            </a>
+
+        </div>
+
+
+        <!-- COMMUNITY -->
+        <div class="feature-card">
+
+            <div class="feature-icon">🌱</div>
+
+            <h3>Build Your Network</h3>
+
+            <p>
+                Expand your academic connections, exchange knowledge,
+                and create opportunities beyond your usual circle.
+            </p>
+
+            <a href="/discover">
+                Start connecting →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+<section class="home-cta">
+
+    <h2>Ready to Find Your Academic Community?</h2>
+
+    <p>
+        Connect with students, discover opportunities,
+        and make your university experience more collaborative.
+    </p>
+
+    <a href="/register" th:if="${!loggedIn}">
+        Create Your Account
+    </a>
+
+    <a href="/discover" th:if="${loggedIn}">
+        Start Discovering
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="home-footer">
+
+    <p>
+        © 2026 StudySphere. Connecting students, building communities.
+    </p>
+
+</footer>
+
+
+</body>
+</html>

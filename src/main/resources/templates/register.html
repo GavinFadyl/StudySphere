@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | StudySphere</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a class="navbar-brand logo" href="/">
+        Study<span>Sphere</span>
+    </a>
+    <a href="/" class="btn btn-outline">Home</a>
+</nav>
+
+<main class="auth-container">
+
+    <div class="auth-card">
+
+        <h1>Create your account</h1>
+        <p>Join StudySphere and find your academic community.</p>
+
+        <div class="alert alert-danger"
+             th:if="${registrationError}"
+             th:text="${registrationError}">
+        </div>
+
+        <form th:action="@{/register}"
+              th:object="${student}"
+              method="post">
+
+            <label for="fullName">Full name</label>
+            <input type="text"
+                   id="fullName"
+                   th:field="*{fullName}"
+                   placeholder="Enter your full name"
+                   required>
+            <small class="error" th:errors="*{fullName}"></small>
+
+            <label for="email">Email address</label>
+            <input type="email"
+                   id="email"
+                   th:field="*{email}"
+                   placeholder="Enter your email"
+                   required>
+            <small class="error" th:errors="*{email}"></small>
+
+            <!-- PASSWORD WITH EYE TOGGLE -->
+            <label for="password">Password</label>
+
+            <div class="password-wrapper">
+                <input type="password"
+                       id="password"
+                       th:field="*{password}"
+                       placeholder="Create a password"
+                       autocomplete="new-password"
+                       minlength="8"
+                       required>
+
+                <button type="button"
+                        class="toggle-password"
+                        onclick="togglePassword('password', this)"
+                        aria-label="Show password">
+
+                    <svg class="eye-open"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+
+                    <svg class="eye-closed"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         style="display:none;">
+                        <path d="M3 3l18 18"/>
+                        <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                        <path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.5 0 10 7 10 7a15.8 15.8 0 0 1-4 4.7"/>
+                        <path d="M6.6 6.6C3.6 8.5 2 12 2 12s3.5 7 10 7c1 0 2-.2 2.9-.5"/>
+                    </svg>
+
+                </button>
+            </div>
+
+            <small class="error" th:errors="*{password}"></small>
+
+            <label for="university">University</label>
+            <select id="university" th:field="*{university}" required>
+                <option value="">Select your university</option>
+                <option value="Sunway University">Sunway University</option>
+                <option value="Monash University Malaysia">Monash University Malaysia</option>
+                <option value="Taylor's University">Taylor's University</option>
+                <option value="Other">Other</option>
+            </select>
+            <small class="error" th:errors="*{university}"></small>
+
+            <label for="otherUniversityName">
+                Other university (if applicable)
+            </label>
+            <input type="text"
+                   id="otherUniversityName"
+                   th:field="*{otherUniversityName}"
+                   placeholder="Enter your university name">
+
+            <label for="programme">Programme / Course</label>
+            <input type="text"
+                   id="programme"
+                   th:field="*{programme}"
+                   placeholder="e.g. Bachelor of Computer Science"
+                   required>
+            <small class="error" th:errors="*{programme}"></small>
+
+            <label for="yearOfStudy">Year of study</label>
+            <select id="yearOfStudy" th:field="*{yearOfStudy}" required>
+                <option value="">Select your year</option>
+                <option value="Year 1">Year 1</option>
+                <option value="Year 2">Year 2</option>
+                <option value="Year 3">Year 3</option>
+                <option value="Year 4">Year 4</option>
+                <option value="Postgraduate">Postgraduate</option>
+                <option value="Other">Other</option>
+            </select>
+            <small class="error" th:errors="*{yearOfStudy}"></small>
+
+            <button type="submit" class="btn btn-primary auth-submit">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="auth-footer">
+            Already have an account?
+            <a href="/login">Log in</a>
+        </p>
+
+    </div>
+</main>
+
+<script>
+    function togglePassword(inputId, button) {
+        const input = document.getElementById(inputId);
+        const openEye = button.querySelector(".eye-open");
+        const closedEye = button.querySelector(".eye-closed");
+
+        if (input.type === "password") {
+            input.type = "text";
+            openEye.style.display = "none";
+            closedEye.style.display = "block";
+            button.setAttribute("aria-label", "Hide password");
+        } else {
+            input.type = "password";
+            openEye.style.display = "block";
+            closedEye.style.display = "none";
+            button.setAttribute("aria-label", "Show password");
+        }
+    }
+</script>
+
+</body>
+</html>
